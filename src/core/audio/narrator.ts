@@ -1,5 +1,6 @@
 import { Howl } from 'howler'
 import { audio } from './engine'
+import voces from './voces.json'
 
 /**
  * Narrador: lee una línea de texto con voz.
@@ -32,6 +33,8 @@ type SpeakOptions = {
 }
 
 let voice: SpeechSynthesisVoice | null = null
+const FEMENINAS = /female|mujer|paulina|m[oó]nica|sabina|helena|laura|elena|luc[ií]a|paloma|dalia|camila|valentina|marisol|salom[eé]|elvira|isabela|catalina|sof[ií]a/i
+const MASCULINAS = /\bmale\b|hombre|jorge|diego|juan|carlos|pablo|ra[uú]l|enrique|[aá]lvaro|andr[eé]s|miguel|pedro|luis/i
 const PREFERRED = ['es-MX', 'es-US', 'es-419', 'es-CO', 'es-AR', 'es-ES']
 
 function pickVoice() {
@@ -41,7 +44,10 @@ function pickVoice() {
   const score = (v: SpeechSynthesisVoice) => {
     const i = PREFERRED.findIndex((p) => v.lang.replace('_', '-').toLowerCase() === p.toLowerCase())
     let s = i === -1 ? 10 : i
-    if (/google|natural|neural|paulina|m[oó]nica|sabina|helena/i.test(v.name)) s -= 5
+    if (/google|natural|neural/i.test(v.name)) s -= 3
+    // voz de mujer (es la de reserva, cuando falta el mp3 de la narración)
+    if (FEMENINAS.test(v.name)) s -= 8
+    if (MASCULINAS.test(v.name)) s += 8
     if (v.localService) s -= 1
     return s
   }
@@ -68,6 +74,8 @@ export function stopSpeaking() {
 export function speak(line: NarrationLine | string, opts: SpeakOptions = {}): SpeakHandle {
   stopSpeaking()
   const l: NarrationLine = typeof line === 'string' ? { id: line, text: line } : line
+  // toda frase conocida (menú, saludos, juegos…) suena con la misma voz de mujer en mp3
+  if (!l.audio) l.audio = (voces as Record<string, string>)[l.text.replace(/\s+/g, ' ').trim()]
   const release = audio.duck()
   let finished = false
   let resolveFn!: () => void
@@ -129,7 +137,7 @@ export function speak(line: NarrationLine | string, opts: SpeakOptions = {}): Sp
     u.lang = voice?.lang ?? 'es-MX'
     if (voice) u.voice = voice
     u.rate = opts.rate ?? 0.92
-    u.pitch = opts.pitch ?? 1.08
+    u.pitch = opts.pitch ?? 1.12
     let gotBoundary = false
     u.onboundary = (e) => {
       gotBoundary = true
@@ -173,10 +181,11 @@ export async function speakAll(lines: NarrationLine[], onLine?: (i: number) => v
 
 /**
  * Crea las líneas de narración de un sentimiento a partir de su archivo `narracion.json`.
- * Si `conAudio` es true, cada línea apunta a /audio/<sentimiento>/voz/<id>.mp3
- * (generados con `npm run voz` o grabados a mano con ese mismo nombre).
+ * Cada línea apunta a /audio/<sentimiento>/voz/<id>.mp3: la voz de mujer generada con
+ * `npm run voz` (suena igual en todos los celulares). Si falta el mp3, habla la voz del dispositivo.
+ * Con `conAudio = false` se usa siempre la voz del dispositivo.
  */
-export function lineas(sentimiento: string, textos: Record<string, string>, conAudio = false) {
+export function lineas(sentimiento: string, textos: Record<string, string>, conAudio = true) {
   const out: Record<string, NarrationLine> = {}
   for (const [id, text] of Object.entries(textos)) {
     out[id] = { id, text, audio: conAudio ? `/audio/${sentimiento}/voz/${id}.mp3` : undefined }

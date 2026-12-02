@@ -13,7 +13,7 @@ Cada uno tiene **cuento narrado**, **canción** y **actividad/juego**. Vite + Re
 
 ## Comandos
 `npm install` · `npm run dev` (`-- --host` para el celular) · `npm run build` (tsc + vite) · `npm run lint` (oxlint) ·
-`npm run audio` (genera música/efectos) · `npm run voz -- <id>` (opcional, Piper).
+`npm run audio` (genera música/efectos) · `npm run voz -- todos` (narración con voz de mujer) · `npm run cantar -- <id>` (canta la canción; tras `npm run audio`).
 Antes de un PR: `npm run build` y `npm run lint` sin errores.
 
 ## Mapa rápido

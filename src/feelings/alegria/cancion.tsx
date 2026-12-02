@@ -1,4 +1,5 @@
 import { Gotita, Sol, Tembli, Tortu } from '../../components/characters/Personajes'
+import letra from './letra.json'
 import type { Song } from '../../templates/song/types'
 import s from './alegria.module.css'
 
@@ -21,24 +22,7 @@ const cancion: Song = {
   audio: '/audio/alegria/cancion.mp3',
   bpm: 120,
   Bailarin: Bailarines,
-  letra: [
-    ['Sale el sol, ya es de mañana,'],
-    ['salto de la cama con ganas.'],
-    ['Siento cosquillas en la panza,'],
-    ['¡la alegría baila y no se cansa!'],
-    ['¡Alegría, alegría, brilla, brilla en mí!'],
-    ['Salta, salta, vamos todos a reír.'],
-    ['Con mis amigos bajo el cielo azul,'],
-    ['¡tengo el corazón lleno de luz!'],
-    ['Aplaudo fuerte: una, dos, tres,'],
-    ['doy una vuelta y otra vez.'],
-    ['Comparto mi risa, la quiero dar,'],
-    ['¡la alegría crece al regalar!'],
-    ['¡Alegría, alegría, brilla, brilla en mí!'],
-    ['Salta, salta, vamos todos a reír.'],
-    ['Con mis amigos bajo el cielo azul,'],
-    ['¡tengo el corazón lleno de luz!'],
-  ].map(([texto], i) => ({ t: 4 + i * 4, texto })),
+  letra,
 }
 
 export default cancion

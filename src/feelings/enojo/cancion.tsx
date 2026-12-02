@@ -1,4 +1,5 @@
 import { Chispa } from '../../components/characters/Personajes'
+import letra from './letra.json'
 import type { Song } from '../../templates/song/types'
 import s from './enojo.module.css'
 import { AUDIO, Humo, LUCES, T } from './piezas'
@@ -43,33 +44,7 @@ const cancion: Song = {
   bpm: 104,
   Bailarin,
   precargar: [AUDIO.cancion],
-  letra: [
-    // Estrofa 1
-    { t: 4.62, texto: 'Se cayó mi torre, ¡grrr!' },
-    { t: 9.23, texto: 'me sube el fuego al corazón,' },
-    { t: 13.85, texto: 'pataleo, hago ruido,' },
-    { t: 18.46, texto: 'pero así no se arregla, no.' },
-    // Coro
-    { t: 23.08, texto: 'Rojo: ¡me paro, alto ya!' },
-    { t: 27.69, texto: 'Amarillo: respiro y soplo,' },
-    { t: 32.31, texto: 'Verde: cuento lo que siento,' },
-    { t: 36.92, texto: 'y el enojo se va, se va.' },
-    // Estrofa 2
-    { t: 41.54, texto: 'Si algo me molesta mucho' },
-    { t: 46.15, texto: 'no le pego a nadie, no,' },
-    { t: 50.77, texto: 'cuento hasta diez despacito' },
-    { t: 55.38, texto: 'y el humo se va, adiós.' },
-    // Puente
-    { t: 60.0, texto: 'Aire por la nariz, como oliendo una flor…' },
-    { t: 64.62, texto: 'y soplo despacito, como un globo… ¡fuuu!' },
-    // Coro
-    { t: 69.23, texto: 'Rojo: ¡me paro, alto ya!' },
-    { t: 73.85, texto: 'Amarillo: respiro y soplo,' },
-    { t: 78.46, texto: 'Verde: cuento lo que siento,' },
-    { t: 83.08, texto: 'y el enojo se va, se va.' },
-    // Final
-    { t: 87.69, texto: '¡Enojarse está bien!' },
-  ],
+  letra,
 }
 
 export default cancion

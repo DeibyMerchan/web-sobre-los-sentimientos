@@ -13,6 +13,11 @@ import type { Song } from './types'
 import { YouTubeLite } from './YouTubeLite'
 import s from './song.module.css'
 
+/** Inicio y fin (posición de letras) de cada palabra de un verso. */
+function textoPalabras(texto: string): Array<[number, number]> {
+  return Array.from(texto.matchAll(/\S+/g), (m) => [m.index, m.index + m[0].length])
+}
+
 /** Reproductor de canciones con letra tipo karaoke y un personaje que baila al ritmo. */
 export function SongPlayer({ song, meta }: { song: Song; meta: SentimientoMeta }) {
   const nav = useNavigate()
@@ -36,11 +41,27 @@ export function SongPlayer({ song, meta }: { song: Song; meta: SentimientoMeta }
       for (let k = 0; k < song.letra.length; k++) if (t >= song.letra[k].t) i = k
       setVerso(i)
       if (i >= 0) {
-        const ini = song.letra[i].t
-        const fin = song.letra[i + 1]?.t ?? d
-        const k = Math.min(1, (t - ini) / ((fin - ini) * 0.8))
-        const texto = song.letra[i].texto
-        setCorte(finDePalabra(texto, Math.floor(texto.length * k)))
+        const v = song.letra[i]
+        const texto = v.texto
+        if (v.p && v.p.length) {
+          // la letra se ilumina palabra por palabra, justo cuando suena (tiempos de `npm run cantar`)
+          const rel = t - v.t
+          const ini = textoPalabras(texto)
+          let j = -1
+          for (let k = 0; k < v.p.length; k++) if (rel >= v.p[k] - 0.05) j = k
+          if (j < 0) setCorte(0)
+          else {
+            const fin = v.p[j + 1] ?? v.f ?? v.p[j] + 0.6
+            const k = Math.min(1, Math.max(0, (rel - v.p[j]) / Math.max(0.15, fin - v.p[j])))
+            const [a, b] = ini[j] ?? [0, texto.length]
+            setCorte(Math.round(a + (b - a) * k))
+          }
+        } else {
+          const ini = v.t
+          const fin = song.letra[i + 1]?.t ?? d
+          const k = Math.min(1, (t - ini) / ((fin - ini) * 0.8))
+          setCorte(finDePalabra(texto, Math.floor(texto.length * k)))
+        }
       }
       raf = requestAnimationFrame(tick)
     }
