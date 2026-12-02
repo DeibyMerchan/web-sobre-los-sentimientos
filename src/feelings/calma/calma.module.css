@@ -1,0 +1,433 @@
+/* Animaciones propias de Calma. Solo transform y opacity para que vaya fluido en celulares. */
+
+/* ---------- Tortu y su casita ---------- */
+.cabeza,
+.patas,
+.cola {
+  transition: transform 0.9s cubic-bezier(0.4, 0.1, 0.3, 1);
+}
+.cabezaDentro {
+  transform: translate(-56px, 6px);
+}
+.patasDentro {
+  transform: translateY(-20px);
+}
+.colaDentro {
+  transform: translateX(16px);
+}
+.respira {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: respirarLento 4.5s ease-in-out infinite;
+}
+@keyframes respirarLento {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04, 0.97);
+  }
+}
+
+/* ---------- Brisa: hojas que cruzan el cielo ---------- */
+.hoja {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hojaVuela var(--dur, 11s) linear infinite;
+  animation-delay: var(--retraso, 0s);
+  opacity: 0;
+}
+@keyframes hojaVuela {
+  0% {
+    transform: translate(0, 0) rotate(0);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  50% {
+    transform: translate(240px, 40px) rotate(200deg);
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(500px, 10px) rotate(400deg);
+    opacity: 0;
+  }
+}
+.nubeLenta {
+  animation: nubeViaja 26s ease-in-out infinite alternate;
+}
+@keyframes nubeViaja {
+  to {
+    transform: translateX(70px);
+  }
+}
+
+/* ---------- Corazón ---------- */
+.corazon {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: latidoCorazon var(--ritmo, 1.2s) ease-in-out infinite;
+}
+@keyframes latidoCorazon {
+  0%,
+  40%,
+  100% {
+    transform: scale(1);
+  }
+  15% {
+    transform: scale(1.22);
+  }
+  28% {
+    transform: scale(1.08);
+  }
+}
+
+/* ---------- Escena 1: Tortu camina ---------- */
+.camina {
+  animation: caminar 9s ease-in-out both;
+}
+@keyframes caminar {
+  from {
+    transform: translateX(-60px);
+  }
+  to {
+    transform: translateX(90px);
+  }
+}
+.paso {
+  animation: pasito 0.9s ease-in-out infinite;
+}
+@keyframes pasito {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* ---------- Escena 2: pelotas que rebotan ---------- */
+.rebota {
+  animation: rebotar 0.62s cubic-bezier(0.3, 0, 0.7, 1) infinite alternate;
+}
+@keyframes rebotar {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-120px);
+  }
+}
+.quieta {
+  transition: transform 0.6s cubic-bezier(0.3, 1.5, 0.5, 1);
+  transform: translateY(0);
+}
+.ruido {
+  animation: ruido 0.5s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes ruido {
+  to {
+    transform: scale(1.15) rotate(6deg);
+  }
+}
+.desvanece {
+  transition: opacity 0.8s ease;
+  opacity: 0;
+}
+
+/* ---------- Escena 3/5: brillitos de calma ---------- */
+.brillito {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: brillar 2.4s ease-in-out infinite;
+}
+@keyframes brillar {
+  0%,
+  100% {
+    transform: scale(0.6);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+.aparece {
+  animation: aparecer 0.9s ease-out both;
+}
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- Escena 4: flor, vela y círculo de respiración ---------- */
+.circulo {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 3s ease-in-out;
+}
+.circuloLleno {
+  transform: scale(1.35);
+}
+.huele {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: florHuele 3s ease-in-out;
+}
+@keyframes florHuele {
+  50% {
+    transform: scale(1.18) rotate(-4deg);
+  }
+}
+.aroma {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: aroma 2.6s ease-out forwards;
+  opacity: 0;
+}
+@keyframes aroma {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.6);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(70px, -60px) scale(1.2);
+  }
+}
+.llama {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: titilar 1.1s ease-in-out infinite alternate;
+}
+@keyframes titilar {
+  to {
+    transform: scale(0.92, 1.08) rotate(3deg);
+  }
+}
+.soplada {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: soplar 3s ease-in-out;
+}
+@keyframes soplar {
+  0% {
+    transform: none;
+  }
+  20%,
+  60% {
+    transform: rotate(-35deg) scale(0.75, 0.6);
+    opacity: 0.7;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* ---------- Escena 6: humo de Chispa ---------- */
+.humo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: humo 1.6s ease-out infinite;
+}
+@keyframes humo {
+  from {
+    transform: translateY(0) scale(0.7);
+    opacity: 0.9;
+  }
+  to {
+    transform: translateY(-40px) scale(1.3);
+    opacity: 0;
+  }
+}
+.saltito {
+  animation: saltito 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+@keyframes saltito {
+  40% {
+    transform: translateY(-14px);
+  }
+}
+
+/* ---------- Escena 7: diente de león ---------- */
+.semilla {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.semillaVuela {
+  animation: semillaVuela 4.5s cubic-bezier(0.3, 0.1, 0.4, 1) both;
+  animation-delay: var(--retraso, 0s);
+}
+@keyframes semillaVuela {
+  0% {
+    transform: translate(0, 0) rotate(0);
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx), var(--dy)) rotate(var(--giro, 120deg));
+    opacity: 0;
+  }
+}
+.balanceo {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: balanceo 3.4s ease-in-out infinite alternate;
+}
+@keyframes balanceo {
+  from {
+    transform: rotate(-3deg);
+  }
+  to {
+    transform: rotate(3deg);
+  }
+}
+
+/* ---------- Canción: Tortu se mece ---------- */
+.bailarin {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.bailarin > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.mece {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: mecer calc(var(--pulso) * 4) ease-in-out infinite alternate;
+  animation-play-state: paused;
+}
+.aro {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: aro calc(var(--pulso) * 8) ease-in-out infinite;
+  animation-play-state: paused;
+}
+.sonando .mece,
+.sonando .aro,
+.sonando .hoja {
+  animation-play-state: running;
+}
+.bailarin .hoja {
+  animation-play-state: paused;
+}
+@keyframes mecer {
+  from {
+    transform: rotate(-5deg) translateY(0);
+  }
+  to {
+    transform: rotate(5deg) translateY(-6px);
+  }
+}
+@keyframes aro {
+  0%,
+  100% {
+    transform: scale(0.82);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.9;
+  }
+}
+
+/* ---------- Actividad: el globo de la respiración ---------- */
+.juego {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.lienzo {
+  width: min(100%, 46dvh, 420px);
+  aspect-ratio: 400 / 420;
+  border: 3px solid var(--tinta);
+  border-radius: 22px;
+  overflow: hidden;
+  background: #d6f1ff;
+  contain: layout paint;
+}
+.lienzo > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.boton {
+  position: relative;
+  width: min(78vw, 320px);
+  min-height: 86px;
+  border: 4px solid var(--tinta);
+  border-radius: 999px;
+  background: var(--calma);
+  color: var(--tinta);
+  font: 700 clamp(1.15rem, 5vw, 1.45rem) / 1.15 'Fredoka', system-ui, sans-serif;
+  padding: 10px 18px;
+  box-shadow: 0 7px 0 var(--calma-osc);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.boton:focus-visible {
+  outline: 4px dashed var(--tinta);
+  outline-offset: 4px;
+}
+.apretado {
+  transform: translateY(6px);
+  box-shadow: 0 1px 0 var(--calma-osc);
+}
+.sopla {
+  background: #bfe6ff;
+  box-shadow: 0 7px 0 #5aa2ff;
+}
+.esperando {
+  background: #f1ece2;
+  box-shadow: 0 7px 0 #cfc6b6;
+}
+.invita {
+  animation: invitaBoton 1.6s ease-in-out infinite;
+}
+@keyframes invitaBoton {
+  50% {
+    transform: scale(1.04);
+  }
+}
+.flores {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+.florBrota {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: florBrota 0.9s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+@keyframes florBrota {
+  from {
+    transform: scale(0);
+  }
+}

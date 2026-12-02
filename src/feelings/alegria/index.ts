@@ -1,14 +1,11 @@
 import type { SentimientoContenido } from '../types'
 
-/**
- * Contenido de este sentimiento. Por ahora vacío: la página muestra "¡Muy pronto!".
- * Ver ROADMAP.md para construirlo (cuento, canción y actividad) sin tocar otros archivos.
- *
- * Ejemplo cuando esté listo:
- *   cuento: () => import('./cuento'),
- *   cancion: () => import('./cancion'),
- *   actividad: () => import('./actividad'),
- */
-const contenido: SentimientoContenido = {}
+/** Alegría con Sol: cuento, canción con karaoke y actividad de pintar. */
+const contenido: SentimientoContenido = {
+  cuento: () => import('./cuento'),
+  cancion: () => import('./cancion'),
+  actividad: () => import('./actividad'),
+  musica: '/audio/alegria/musica.mp3',
+}
 
 export default contenido
