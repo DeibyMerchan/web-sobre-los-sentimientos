@@ -1,0 +1,346 @@
+/* Animaciones de Enojo: solo transform y opacity para que vaya fluido en celular. */
+
+.mover {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition-property: transform;
+  transition-timing-function: cubic-bezier(0.3, 1.25, 0.5, 1);
+}
+.caida {
+  transition-timing-function: cubic-bezier(0.5, 0, 0.75, 0.3);
+}
+.rodar {
+  transition-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+}
+
+.tocable {
+  cursor: pointer;
+}
+
+.anillo {
+  fill: rgb(255 255 255 / 0.3);
+  stroke: #fff;
+  stroke-width: 4;
+  stroke-dasharray: 10 8;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: latido 1.1s ease-in-out infinite;
+}
+
+.mercurio {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: transform 0.6s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+/* Humo que sube y se desvanece en bucle */
+.humoSube {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: humoSube 1.6s ease-out infinite;
+}
+.humoSube:nth-of-type(2n) {
+  animation-delay: 0.5s;
+}
+.humoSube:nth-of-type(3n) {
+  animation-delay: 1s;
+}
+@keyframes humoSube {
+  0% {
+    transform: translateY(10px) scale(0.5);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-50px) scale(1.15);
+    opacity: 0;
+  }
+}
+
+/* Humo que se va volando al soplarlo */
+.seVa {
+  opacity: 0;
+  transition:
+    transform 0.9s ease-out,
+    opacity 0.9s ease-out;
+}
+
+.aparece {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: aparece 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+@keyframes aparece {
+  from {
+    transform: scale(0.2);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.tiembla {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: temblor 0.18s linear infinite;
+}
+.late {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: latido 0.9s ease-in-out infinite;
+}
+.flota {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: flotar 2.4s ease-in-out infinite;
+}
+.salta {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: saltar 0.7s ease-in-out infinite;
+}
+@keyframes saltar {
+  0%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  50% {
+    transform: translateY(-16px) scale(0.97, 1.03);
+  }
+}
+
+.brilla {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: brilla 1.4s ease-in-out infinite;
+}
+@keyframes brilla {
+  0%,
+  100% {
+    transform: scale(0.8) rotate(0deg);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.15) rotate(20deg);
+    opacity: 1;
+  }
+}
+
+/* ---------- Actividad: el semáforo de Chispa ---------- */
+.juego {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.situacion {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: #fff;
+  border: var(--borde);
+  border-radius: 18px 22px 16px 24px;
+  box-shadow: 3px 4px 0 var(--c-claro);
+}
+.situacion svg {
+  flex: none;
+  width: 84px;
+  height: 64px;
+}
+.situacion p {
+  margin: 0;
+  font-size: clamp(1.05rem, 4.6vw, 1.3rem);
+  line-height: 1.2;
+}
+.tablero {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 8px;
+}
+.chispaZona {
+  position: relative;
+  width: 100%;
+  max-width: 300px;
+  aspect-ratio: 1;
+  justify-self: center;
+}
+.chispaZona > svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.semaforo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 10px;
+  background: #4a4a5e;
+  border: 4px solid var(--tinta);
+  border-radius: 28px;
+}
+.luz {
+  width: clamp(60px, 17vw, 78px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 4px solid var(--tinta);
+  background: var(--apagado);
+  display: grid;
+  place-items: center;
+  font-family: var(--fuente-titulo);
+  font-weight: 700;
+  font-size: 0.75rem;
+  color: #fff;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.15s ease;
+}
+.luz:active {
+  transform: scale(0.92);
+}
+.luzEncendida {
+  background: var(--encendido);
+  color: var(--tinta);
+}
+.luzInvita {
+  animation: latido 0.9s ease-in-out infinite;
+  outline: 4px dashed #fff;
+  outline-offset: 4px;
+}
+.opciones {
+  width: 100%;
+  display: grid;
+  gap: 10px;
+}
+.frase {
+  width: 100%;
+  min-height: 64px;
+  padding: 10px 14px;
+  background: #fff;
+  border: var(--borde);
+  border-radius: 22px 18px 24px 16px;
+  box-shadow: 3px 4px 0 #3fd17a;
+  font-size: clamp(1.05rem, 4.6vw, 1.3rem);
+  line-height: 1.2;
+  text-align: left;
+  color: var(--tinta);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.15s ease;
+}
+.frase:active {
+  transform: scale(0.97);
+}
+.fraseMal {
+  animation: temblor 0.12s linear 4;
+  box-shadow: 3px 4px 0 #ffb3a7;
+  opacity: 0.6;
+}
+.fraseBien {
+  background: #d9f7e6;
+}
+.estrellas {
+  display: flex;
+  gap: 8px;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+.estrellas span {
+  opacity: 0.25;
+  filter: grayscale(1);
+}
+.estrellas .ganada {
+  opacity: 1;
+  filter: none;
+  display: inline-block;
+  animation: aparece 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+.paso {
+  margin: 0;
+  font-family: var(--fuente-titulo);
+  font-weight: 600;
+  font-size: clamp(1rem, 4.4vw, 1.2rem);
+  text-align: center;
+}
+
+/* ---------- Canción: Chispa baila con su semáforo ---------- */
+.bailarin {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.bailarin > svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.baila {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.sonando .baila {
+  animation: bailaChispa calc(var(--pulso) * 2) ease-in-out infinite;
+}
+@keyframes bailaChispa {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-7deg);
+  }
+  25% {
+    transform: translateY(-16px) rotate(0deg) scale(0.97, 1.04);
+  }
+  50% {
+    transform: translateY(0) rotate(7deg) scale(1.03, 0.96);
+  }
+  75% {
+    transform: translateY(-16px) rotate(0deg) scale(0.97, 1.04);
+  }
+}
+.luzCiclo {
+  opacity: 0;
+}
+.sonando .luzCiclo {
+  animation: luzCiclo calc(var(--pulso) * 12) steps(1, end) infinite;
+}
+.sonando .luzCiclo:nth-of-type(2) {
+  animation-delay: calc(var(--pulso) * 4);
+}
+.sonando .luzCiclo:nth-of-type(3) {
+  animation-delay: calc(var(--pulso) * 8);
+}
+@keyframes luzCiclo {
+  0% {
+    opacity: 1;
+  }
+  33.33% {
+    opacity: 0;
+  }
+}
+.sonando .humoBaile {
+  animation: humoSube calc(var(--pulso) * 2) ease-out infinite;
+}
+.humoBaile {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .humoSube,
+  .tiembla,
+  .late,
+  .flota,
+  .salta,
+  .brilla,
+  .sonando .baila,
+  .sonando .humoBaile {
+    animation: none;
+  }
+}
