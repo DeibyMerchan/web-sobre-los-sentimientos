@@ -1,0 +1,141 @@
+/* ---------- Botón de crayón ---------- */
+.boton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60px;
+  padding: 12px 26px;
+  font-family: var(--fuente-titulo);
+  font-weight: 600;
+  font-size: 1.15rem;
+  color: var(--tinta);
+  transition: transform 0.12s ease-out;
+  filter: drop-shadow(0 5px 0 rgb(59 47 47 / 0.22));
+}
+.boton:active {
+  transform: translateY(4px) scale(0.97);
+}
+.boton:disabled {
+  cursor: default;
+  color: #9a8f86;
+}
+.grande {
+  min-height: 84px;
+  padding: 14px 28px;
+  font-size: 1.45rem;
+  width: 100%;
+}
+.redondo {
+  width: 68px;
+  height: 68px;
+  min-height: 0;
+  padding: 0;
+  border-radius: 50%;
+}
+.contenido {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.icono {
+  display: inline-flex;
+}
+.texto {
+  text-align: left;
+}
+.pulso {
+  animation: latido 1.2s ease-in-out infinite;
+}
+
+/* ---------- Tarjeta de papel ---------- */
+.papel {
+  position: relative;
+  padding: 18px 20px;
+  color: var(--tinta);
+}
+.papel > .papelContenido {
+  position: relative;
+}
+
+/* ---------- Barra superior ---------- */
+.barra {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: calc(10px + var(--seguro-arriba)) 12px 0;
+  pointer-events: none;
+}
+.barra > * {
+  pointer-events: auto;
+}
+.barraGrupo {
+  display: flex;
+  gap: 8px;
+}
+.chico {
+  width: 54px;
+  height: 54px;
+}
+
+/* ---------- Globo de diálogo ---------- */
+.globo {
+  position: relative;
+  padding: 14px 18px;
+  font-size: 1.3rem;
+  line-height: 1.25;
+  max-width: 340px;
+}
+.globo .globoTexto {
+  position: relative;
+}
+.globoCola {
+  position: absolute;
+  bottom: -18px;
+  left: 40px;
+  width: 30px;
+  height: 22px;
+}
+.palabraLeida {
+  color: var(--resaltado, #d6336c);
+}
+
+/* ---------- Estrellas ---------- */
+.estrellas {
+  display: inline-flex;
+  gap: 2px;
+}
+
+/* ---------- Confeti de crayones ---------- */
+.confeti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  overflow: hidden;
+}
+.confeti i {
+  position: absolute;
+  top: -20px;
+  width: 10px;
+  height: 22px;
+  border-radius: 4px 4px 2px 2px;
+  animation: caerConfeti var(--d, 1.8s) cubic-bezier(0.3, 0.6, 0.5, 1) forwards;
+  animation-delay: var(--retraso, 0s);
+}
+@keyframes caerConfeti {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--x, 0), 110dvh, 0) rotate(var(--r, 540deg));
+    opacity: 0.9;
+  }
+}

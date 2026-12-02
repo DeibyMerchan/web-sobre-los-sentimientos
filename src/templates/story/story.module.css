@@ -1,0 +1,150 @@
+.reproductor {
+  --alto-abajo: 230px;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: calc(76px + var(--seguro-arriba)) 12px calc(12px + var(--seguro-abajo));
+  gap: 12px;
+}
+
+.escenarioMarco {
+  position: relative;
+  width: min(100%, calc((100dvh - var(--alto-abajo) - 96px) * 2 / 3), 560px);
+  aspect-ratio: 2 / 3;
+  flex: none;
+  padding: 8px;
+  filter: drop-shadow(0 6px 0 rgb(59 47 47 / 0.2));
+}
+.escenario {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--c-claro);
+  contain: layout paint;
+}
+.capa {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.entraDerecha {
+  animation: pasarPagina 0.32s ease-out both;
+  --desde: 44px;
+  --giro: 1.5deg;
+}
+.entraIzquierda {
+  animation: pasarPagina 0.32s ease-out both;
+  --desde: -44px;
+  --giro: -1.5deg;
+}
+@keyframes pasarPagina {
+  from {
+    opacity: 0;
+    transform: translateX(var(--desde)) rotate(var(--giro));
+  }
+}
+.capa > svg {
+  width: 100%;
+  height: 100%;
+}
+
+.abajo {
+  width: min(100%, 520px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.titulo {
+  font-size: clamp(1.6rem, 7vw, 2.2rem);
+  text-align: center;
+  color: var(--tinta);
+  text-shadow: 0 3px 0 var(--c);
+}
+
+.subtitulo {
+  width: 100%;
+  max-width: none;
+  min-height: 74px;
+  font-size: clamp(1.15rem, 4.6vw, 1.45rem);
+  --resaltado: var(--c-osc);
+}
+
+.pista {
+  margin: 0;
+  padding: 2px 14px;
+  background: #fff;
+  border: 3px solid var(--tinta);
+  border-radius: 999px;
+  font-size: 1.2rem;
+  font-family: var(--fuente-titulo);
+  color: var(--c-osc);
+  animation: latido 1.2s ease-in-out infinite;
+}
+
+.controles {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+.siguiente {
+  width: 84px;
+  height: 84px;
+}
+
+.puntos {
+  display: flex;
+  gap: 6px;
+}
+.puntos i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--tinta);
+  background: #fff;
+}
+.puntos .puntoVisto {
+  background: var(--c-claro);
+}
+.puntos .puntoActivo {
+  background: var(--c);
+  transform: scale(1.3);
+}
+
+.fin {
+  display: grid;
+  place-items: center;
+  gap: 8px;
+}
+.finTitulo {
+  font-size: 3rem;
+  color: var(--c-osc);
+}
+
+.botonesFin {
+  width: 100%;
+  display: grid;
+  gap: 12px;
+}
+
+/* En pantallas horizontales (tablet / computador) el texto va al lado */
+@media (orientation: landscape) and (min-width: 760px) {
+  .reproductor {
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 28px;
+  }
+  .escenarioMarco {
+    width: min(calc((100dvh - 110px) * 2 / 3), 560px);
+  }
+  .abajo {
+    width: min(420px, 40vw);
+  }
+}

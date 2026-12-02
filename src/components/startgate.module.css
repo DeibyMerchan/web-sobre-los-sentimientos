@@ -1,0 +1,57 @@
+.puerta {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  padding: 24px 20px calc(28dvh + 10px);
+}
+.saliendo {
+  opacity: 0;
+  transform: scale(1.04);
+  transition:
+    opacity 0.35s ease-out,
+    transform 0.35s ease-out;
+  pointer-events: none;
+}
+.contenido {
+  width: min(100%, 440px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+.titulo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: clamp(1.4rem, 6vw, 1.9rem);
+  text-align: center;
+  color: var(--tinta);
+}
+.grande {
+  font-size: clamp(2.3rem, 11.5vw, 3.6rem);
+  letter-spacing: 0.01em;
+  -webkit-text-stroke: 1.5px var(--tinta);
+  paint-order: stroke fill;
+  text-shadow: 0 4px 0 rgb(59 47 47 / 0.25);
+}
+.grande > span {
+  display: inline-block;
+}
+.grande > span:nth-child(odd) {
+  transform: rotate(-4deg);
+}
+.grande > span:nth-child(even) {
+  transform: rotate(3deg) translateY(2px);
+}
+.amigos {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  width: 100%;
+}
+.amigo {
+  animation: flotar 2.2s ease-in-out infinite;
+}

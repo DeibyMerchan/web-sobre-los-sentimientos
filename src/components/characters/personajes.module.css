@@ -1,0 +1,33 @@
+.personaje {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.personaje > g {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+}
+.flota {
+  animation: flotar 3s ease-in-out infinite;
+}
+.rayosGiran {
+  animation: girar 24s linear infinite;
+  transform-box: view-box;
+}
+.personaje > g.balanceo {
+  animation: bamboleo 3.2s ease-in-out infinite;
+  transform-origin: 50% 90%;
+}
+.tiembla {
+  animation: temblor 0.5s linear infinite;
+}
+.resopla {
+  animation: latido 0.9s ease-in-out infinite;
+}
+.vapor {
+  animation: flotar 0.9s ease-in-out infinite;
+}
+.personaje > g.respira {
+  animation: respirar 4.5s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#7cc8ff" />
+    <meta name="description" content="Un patio lleno de cuentos, canciones y juegos sobre la alegría, la tristeza, el miedo, el enojo y la calma." />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <title>El Patio de los Sentimientos</title>
+    <style>
+      /* Pantalla de carga inicial: se ve al instante, antes de que cargue JavaScript */
+      html,
+      body {
+        margin: 0;
+        background: #dff4ff;
+      }
+      #carga-inicial {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 22px;
+        background: linear-gradient(180deg, #7cc8ff, #dff4ff 75%);
+        font: 600 1.4rem 'Comic Sans MS', system-ui, sans-serif;
+        color: #3b2f2f;
+      }
+      #carga-inicial .pelotas {
+        display: flex;
+        gap: 22px;
+        height: 80px;
+        align-items: flex-end;
+      }
+      #carga-inicial i {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        border: 3px solid #3b2f2f;
+        animation: ci-rebote 0.55s ease-in-out infinite alternate;
+      }
+      #carga-inicial i:nth-child(1) {
+        background: #ff5e57;
+      }
+      #carga-inicial i:nth-child(2) {
+        background: #ffc93c;
+        animation-delay: 0.15s;
+      }
+      #carga-inicial i:nth-child(3) {
+        background: #4d96ff;
+        animation-delay: 0.3s;
+      }
+      @keyframes ci-rebote {
+        to {
+          transform: translateY(-46px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div id="carga-inicial" role="status">
+        <div class="pelotas"><i></i><i></i><i></i></div>
+        <div>Sacando los crayones…</div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,151 @@
+.escenario {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--c1) 0%, var(--c2) 70%);
+  contain: strict;
+}
+.soleado {
+  --c1: #7cc8ff;
+  --c2: #dff4ff;
+}
+.lluvia {
+  --c1: #8fa8c4;
+  --c2: #dbe6f2;
+}
+.noche {
+  --c1: #3d3a7a;
+  --c2: #8f7fc9;
+}
+.atardecer {
+  --c1: #ff9a76;
+  --c2: #ffe0b8;
+}
+.brisa {
+  --c1: #8fdcc4;
+  --c2: #eafaf2;
+}
+
+.astro {
+  position: absolute;
+  top: calc(18px + var(--seguro-arriba));
+  right: 6%;
+  width: min(28vw, 140px);
+  height: min(28vw, 140px);
+  margin-top: 54px;
+}
+.solGira {
+  animation: girar 40s linear infinite;
+}
+
+.nube {
+  position: absolute;
+  left: 0;
+  width: min(34vw, 170px);
+  will-change: transform;
+  animation: viajar var(--v, 60s) linear infinite;
+}
+.nube1 {
+  top: 14%;
+  --v: 70s;
+  animation-delay: -10s;
+}
+.nube2 {
+  top: 28%;
+  width: min(24vw, 120px);
+  --v: 90s;
+  animation-delay: -55s;
+}
+.nube3 {
+  top: 6%;
+  width: min(20vw, 100px);
+  --v: 110s;
+  animation-delay: -30s;
+}
+@keyframes viajar {
+  from {
+    transform: translate3d(-40vw, 0, 0);
+  }
+  to {
+    transform: translate3d(110vw, 0, 0);
+  }
+}
+
+.arcoiris {
+  position: absolute;
+  left: -8%;
+  bottom: 18%;
+  width: min(60vw, 320px);
+  opacity: 0.55;
+}
+
+.suelo {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: clamp(150px, 26dvh, 260px);
+}
+
+/* Lluvia: líneas que caen (transform) */
+.lluvia i {
+  position: absolute;
+  top: -10%;
+  width: 3px;
+  height: 18px;
+  border-radius: 3px;
+  background: #5a8fd6;
+  opacity: 0.6;
+  animation: llover 1.2s linear infinite;
+}
+@keyframes llover {
+  to {
+    transform: translate3d(-12px, 110dvh, 0);
+  }
+}
+
+.estrellas {
+  position: absolute;
+  inset: 0 0 auto 0;
+  width: 100%;
+  height: 60%;
+}
+.titila {
+  animation: titilar 2.4s ease-in-out infinite;
+}
+.titila:nth-child(2n) {
+  animation-delay: 1.2s;
+}
+@keyframes titilar {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.hojas i {
+  position: absolute;
+  left: -30px;
+  width: 18px;
+  height: 10px;
+  border-radius: 0 10px 0 10px;
+  background: #5cc98b;
+  border: 2px solid #3b2f2f;
+  animation: volarHoja 9s ease-in-out infinite;
+}
+@keyframes volarHoja {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0);
+  }
+  50% {
+    transform: translate3d(55vw, 40px, 0) rotate(200deg);
+  }
+  100% {
+    transform: translate3d(115vw, -20px, 0) rotate(420deg);
+  }
+}
+
+:global(.escenario-columpio) {
+  animation: bamboleo 3s ease-in-out infinite;
+}

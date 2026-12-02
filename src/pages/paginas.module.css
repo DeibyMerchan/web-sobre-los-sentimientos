@@ -1,0 +1,161 @@
+/* ---------- Inicio ---------- */
+.inicio {
+  min-height: 100dvh;
+  padding: calc(78px + var(--seguro-arriba)) 14px calc(24dvh + var(--seguro-abajo));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+.cabecera {
+  position: relative;
+  width: min(100%, 460px);
+}
+.tituloBoton {
+  position: relative;
+  width: 100%;
+  padding: 18px 16px 22px;
+  transform: rotate(-1.5deg);
+}
+.tituloInicio {
+  position: relative;
+  font-size: clamp(1.7rem, 8vw, 2.5rem);
+  text-align: center;
+}
+.globoInicio {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 5;
+  margin: 0 auto;
+  font-size: 1.15rem;
+}
+
+.amigos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: min(100%, 520px);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+.amigos li:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  width: 50%;
+  justify-self: center;
+}
+@media (min-width: 760px) {
+  .amigos {
+    width: min(100%, 980px);
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .amigos li:last-child:nth-child(odd) {
+    grid-column: auto;
+    width: auto;
+  }
+}
+.amigo {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 12px 8px 14px;
+  transition: transform 0.15s ease-out;
+  animation: flotar 3.4s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.7s);
+}
+.amigo:active {
+  transform: scale(0.95);
+}
+.amigoDibujo {
+  position: relative;
+  width: 78%;
+}
+.amigoNombre {
+  position: relative;
+  font-family: var(--fuente-titulo);
+  font-weight: 700;
+  font-size: clamp(1.3rem, 5.5vw, 1.6rem);
+  color: var(--tinta);
+}
+.amigo > span:last-child {
+  position: relative;
+}
+
+/* ---------- Página de un sentimiento ---------- */
+.sentimiento {
+  min-height: 100dvh;
+  padding: calc(74px + var(--seguro-arriba)) 16px calc(20px + var(--seguro-abajo));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  max-width: 520px;
+  margin: 0 auto;
+}
+.nombreSentimiento {
+  font-size: clamp(2.2rem, 11vw, 3.2rem);
+  color: var(--c);
+  -webkit-text-stroke: 2px var(--tinta);
+  paint-order: stroke fill;
+  text-shadow: 0 4px 0 rgb(59 47 47 / 0.25);
+  pointer-events: none;
+}
+.personajeGrande {
+  width: min(46vw, 25dvh, 220px);
+}
+.saludo {
+  width: 100%;
+  max-width: none;
+  --resaltado: var(--c-osc);
+  margin-bottom: 14px;
+}
+.partes {
+  width: 100%;
+  display: grid;
+  gap: 14px;
+}
+.parte {
+  justify-content: flex-start;
+}
+.parteNombre {
+  font-size: 1.6rem;
+}
+.parteEstrella {
+  margin-left: auto;
+}
+.pronto {
+  margin-left: 8px;
+  font-family: var(--fuente-mano);
+  font-size: 1rem;
+  background: #fff;
+  border: 2px solid var(--tinta);
+  border-radius: 10px;
+  padding: 1px 8px;
+  transform: rotate(-4deg);
+}
+
+/* ---------- Cuento / canción / actividad ---------- */
+.parteContenedor {
+  min-height: 100dvh;
+}
+
+.centro {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 90px 20px 30px;
+  max-width: 480px;
+  margin: 0 auto;
+  text-align: center;
+}
+.pronto2 {
+  font-size: clamp(1.8rem, 8vw, 2.4rem);
+}
