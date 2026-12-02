@@ -1,0 +1,30 @@
+.nube { animation: deriva 14s ease-in-out infinite alternate; }
+@keyframes deriva { to { transform: translateX(26px); } }
+.flota { animation: flotarG 3.2s ease-in-out infinite; }
+@keyframes flotarG { 50% { transform: translateY(-14px); } }
+.rayos { transform-box: fill-box; transform-origin: center; animation: girarR 18s linear infinite; }
+@keyframes girarR { to { transform: rotate(360deg); } }
+.brota { transform-box: fill-box; transform-origin: 50% 100%; animation: brotar 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+@keyframes brotar { from { transform: scale(0.2); } }
+.baila { transform-box: fill-box; transform-origin: 50% 100%; animation: bailaG 0.9s ease-in-out infinite; }
+.baila2 { animation-delay: 0.3s; }
+.baila3 { animation-delay: 0.6s; }
+@keyframes bailaG {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-16px) rotate(4deg); }
+}
+.entra { transform-box: fill-box; transform-origin: 50% 100%; animation: entraG 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) both; }
+@keyframes entraG { from { transform: translateY(60px) scale(0.6); opacity: 0; } }
+.tinte { transition: opacity 0.9s ease-out; }
+.crayon { transition: transform 0.15s; }
+.sel { transform: translateY(-10px) scale(1.12); }
+.pinta { transform-box: fill-box; transform-origin: center; animation: pintaG 0.4s ease-out; }
+@keyframes pintaG { 40% { transform: scale(1.12); } }
+.mural { width: 100%; max-width: 380px; height: auto; touch-action: manipulation; }
+.paleta { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-top: 8px; }
+.color {
+  width: 44px; height: 44px; border-radius: 50%; border: 4px solid var(--tinta);
+  cursor: pointer; padding: 0; transition: transform 0.15s;
+}
+.color[aria-pressed='true'] { transform: scale(1.2); box-shadow: 0 0 0 4px #fff, 0 0 0 7px var(--tinta); }
+.marco { display: flex; flex-direction: column; align-items: center; width: 100%; }
