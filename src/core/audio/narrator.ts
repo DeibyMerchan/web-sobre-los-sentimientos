@@ -1,5 +1,6 @@
 import { Howl } from 'howler'
 import { audio } from './engine'
+import voces from './voces.json'
 
 /**
  * Narrador: lee una línea de texto con voz.
@@ -73,6 +74,8 @@ export function stopSpeaking() {
 export function speak(line: NarrationLine | string, opts: SpeakOptions = {}): SpeakHandle {
   stopSpeaking()
   const l: NarrationLine = typeof line === 'string' ? { id: line, text: line } : line
+  // toda frase conocida (menú, saludos, juegos…) suena con la misma voz de mujer en mp3
+  if (!l.audio) l.audio = (voces as Record<string, string>)[l.text.replace(/\s+/g, ' ').trim()]
   const release = audio.duck()
   let finished = false
   let resolveFn!: () => void

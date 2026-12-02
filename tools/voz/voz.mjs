@@ -17,6 +17,6 @@ if (!existsSync(py)) {
   execFileSync(py, ['-m', 'pip', 'install', '-q', '-r', join(DIR, 'requirements.txt')], { stdio: 'inherit' })
 }
 const [primero, ...resto] = process.argv.slice(2)
-const script = primero === 'cantar' ? 'cantar.py' : 'narrar.py'
-const args = primero === 'cantar' || primero === 'narrar' ? resto : process.argv.slice(2)
+const script = primero === 'cantar' ? 'cantar.py' : primero === 'frases' ? 'frases.py' : 'narrar.py'
+const args = ['cantar', 'narrar', 'frases'].includes(primero) ? resto : process.argv.slice(2)
 execFileSync(py, ['-W', 'ignore', join(DIR, script), ...args], { stdio: 'inherit', cwd: DIR })

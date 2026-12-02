@@ -1,0 +1,24 @@
+{
+  "_nota": "Frases con partes variables o que el extractor no ve. Se generan con `npm run voz:frases`.",
+  "frases": [
+    "¡Hola, Gotita!",
+    "¡Hola, Tembli!",
+    "¡Hola, Chispa!",
+    "¡Hola, Tortu!",
+    "¡El cuento de Sol llegará muy pronto!",
+    "¡La canción de Sol llegará muy pronto!",
+    "¡El juego de Sol llegará muy pronto!",
+    "¡El cuento de Gotita llegará muy pronto!",
+    "¡La canción de Gotita llegará muy pronto!",
+    "¡El juego de Gotita llegará muy pronto!",
+    "¡El cuento de Tembli llegará muy pronto!",
+    "¡La canción de Tembli llegará muy pronto!",
+    "¡El juego de Tembli llegará muy pronto!",
+    "¡El cuento de Chispa llegará muy pronto!",
+    "¡La canción de Chispa llegará muy pronto!",
+    "¡El juego de Chispa llegará muy pronto!",
+    "¡El cuento de Tortu llegará muy pronto!",
+    "¡La canción de Tortu llegará muy pronto!",
+    "¡El juego de Tortu llegará muy pronto!"
+  ]
+}

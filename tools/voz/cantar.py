@@ -329,10 +329,10 @@ def cantar(sentimiento: str, modelo: str | None):
             escribir_wav(Path(os.environ['VOZ_DEBUG']) / f'{sentimiento}-voz.wav', pista, voz.sr)
         salida = RAIZ / f"public/audio/{sentimiento}/cancion.mp3"
         filtro = (
-            "[1:a]highpass=f=120,acompressor=threshold=0.1:ratio=3:attack=5:release=80,"
-            "aecho=0.7:0.5:55|110:0.22|0.12,volume=1.15[v];"
-            "[0:a]volume=0.62[m];"
-            "[m][v]amix=inputs=2:duration=longest:normalize=0,alimiter=limit=0.93"
+            "[1:a]highpass=f=120,acompressor=threshold=0.08:ratio=3.5:attack=5:release=80:makeup=2,"
+            "aecho=0.7:0.5:55|110:0.2|0.1,volume=1.8[v];"
+            "[0:a]volume=0.34[m];"  # la voz va ~8 dB por encima de la música
+            "[m][v]amix=inputs=2:duration=longest:normalize=0,loudnorm=I=-15:TP=-1.5:LRA=9"
         )
         subprocess.run(
             [ffmpeg(), "-y", "-loglevel", "error", "-i", str(carpeta / f"{sentimiento}.wav"), "-i", str(voz_wav),

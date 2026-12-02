@@ -64,7 +64,7 @@ export default function Sentimiento() {
               scribble={hay ? meta.colorOscuro : undefined}
               icon={<Icono size={40} />}
               sfx={hay ? 'pop' : 'ups'}
-              onClick={() => (hay ? nav(`/${meta.id}/${ruta}`) : void nar.say(`¡El ${nombre.toLowerCase()} de ${meta.nombrePersonaje} llegará muy pronto!`))}
+              onClick={() => (hay ? nav(`/${meta.id}/${ruta}`) : void nar.say(`¡${clave === 'cancion' ? 'La' : 'El'} ${nombre.toLowerCase()} de ${meta.nombrePersonaje} llegará muy pronto!`))}
               className={s.parte}
             >
               <span className={s.parteNombre}>{nombre}</span>

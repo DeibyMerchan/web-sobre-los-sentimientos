@@ -19,6 +19,12 @@ npm run voz -- alegria --velocidad 1.15
 ```
 Lee `src/feelings/<id>/narracion.json` y crea `public/audio/<id>/voz/<id-línea>.mp3`.
 
+## Frases sueltas (menú, saludos, juegos)
+```bash
+npm run voz:frases
+```
+Genera la voz de todas las frases de la web que no están en `narracion.json` (`public/audio/voz/`) y el índice `src/core/audio/voces.json`. Para frases nuevas o con partes variables, agrégalas a `tools/voz/frases-extra.json` y vuelve a ejecutarlo.
+
 ## Canciones cantadas
 ```bash
 npm run audio                                   # música + melodía (tools/voz/canciones/<id>.json y .wav)
