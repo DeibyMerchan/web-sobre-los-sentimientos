@@ -15,7 +15,7 @@ const CH = {
 }
 const RAIZ = { Am: 'A2', E: 'E2', Dm: 'D2', C: 'C3', G: 'G2', F: 'F2' }
 
-export default async function ({ S, encode, ROOT, join }) {
+export default async function ({ S, encode, ROOT, join, guardarMelodia }) {
   const n = S.noteFreq
   const out = (f) => join(ROOT, 'public/audio/miedo', f)
 
@@ -116,6 +116,7 @@ export default async function ({ S, encode, ROOT, join }) {
 
   const BPM = 104
   const bars = [...intro, ...e1, ...e2, ...e3, ...e4a, ...coro, ...e1, ...e2, ...e3, ...e4b, ...coro, ...f1, ...f2, ...cierre]
+  guardarMelodia('miedo', BPM, bars)
   encode(render({ bpm: BPM, bars, melodyGain: 1 }), out('cancion.mp3'), 96)
   const barLen = (4 * 60) / BPM
   // los versos empiezan cada 2 compases después de la intro (2 compases); son 18 versos

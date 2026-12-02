@@ -1,1 +1,5 @@
 piper-tts==1.8.0
+numpy
+onnx
+pyworld
+setuptools<81

@@ -9,7 +9,9 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "audio": "node tools/audio/generate.mjs",
-    "voz": "node tools/voz/voz.mjs"
+    "voz": "node tools/voz/voz.mjs narrar",
+    "voz:descargar": "node tools/voz/descargar.mjs",
+    "cantar": "node tools/voz/voz.mjs cantar"
   },
   "dependencies": {
     "@fontsource/fredoka": "^5.3.0",

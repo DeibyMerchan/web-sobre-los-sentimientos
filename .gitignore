@@ -27,3 +27,6 @@ dist-ssr
 tools/voz/.venv
 tools/voz/modelos/*.onnx
 tools/voz/modelos/*.onnx.json
+tools/voz/canciones/*.wav
+tools/voz/.descarga
+__pycache__

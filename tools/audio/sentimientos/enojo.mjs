@@ -2,7 +2,7 @@
 // Se ejecuta con `npm run audio` (lo llama tools/audio/generate.mjs).
 // Salida: public/audio/enojo/{musica,cancion,humo,pisoton,soplo,derrumbe}.mp3
 
-export default async function ({ S, renderPiece, encode, ROOT, join }) {
+export default async function ({ S, renderPiece, encode, ROOT, join, guardarMelodia }) {
   const out = (f) => join(ROOT, 'public/audio/enojo', f)
   const n = S.noteFreq
 
@@ -103,6 +103,7 @@ export default async function ({ S, renderPiece, encode, ROOT, join }) {
     compas += b.length
   }
   for (let i = 0; i < base.length; i++) base[i] = base[i] * 0.85 + capa[i]
+  guardarMelodia('enojo', bpm, bars)
   encode(S.master(base), out('cancion.mp3'), 96)
 
   // Tiempos de cada verso para la letra (cada verso dura 2 compases)

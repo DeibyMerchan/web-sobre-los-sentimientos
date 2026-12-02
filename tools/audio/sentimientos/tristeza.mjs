@@ -8,7 +8,7 @@
 //  - abrazo.mp3      acorde cálido de abrazo
 //  - arcoiris.mp3    escalera de notas que sube (sale el arcoíris)
 
-export default async function ({ S, renderPiece, encode, ROOT, join }) {
+export default async function ({ S, renderPiece, encode, ROOT, join, guardarMelodia }) {
   const out = (f) => join(ROOT, 'public/audio/tristeza', f)
   const n = S.noteFreq
 
@@ -95,6 +95,7 @@ export default async function ({ S, renderPiece, encode, ROOT, join }) {
   // Lluvia en la intro y al final
   lluvia(cancion, 0, 2 * compas, 3, 0.25)
   lluvia(cancion, 34 * compas, cancion.length / S.SR - 0.3, 3, 0.2)
+  guardarMelodia('tristeza', BPM, bars)
   encode(S.master(cancion), out('cancion.mp3'), 96)
 
   const versos = [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34]

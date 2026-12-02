@@ -4,7 +4,8 @@ Todo queda dentro del proyecto: el entorno virtual en tools/voz/.venv y las voce
 tools/voz/modelos/ (ambos ignorados por git). Ver tools/voz/README.md.
 
 Uso:
-  npm run voz -- alegria                    # usa la voz por defecto
+  npm run voz -- alegria                    # usa la voz por defecto (mujer, es_MX)
+  npm run voz -- todos                      # todos los sentimientos
   npm run voz -- alegria --modelo ruta.onnx # otra voz
   npm run voz -- alegria --solo e1-a e1-b   # solo algunas líneas
 
@@ -33,20 +34,26 @@ def ffmpeg() -> str:
 
 def main() -> None:
     p = argparse.ArgumentParser()
-    p.add_argument("sentimiento")
+    p.add_argument("sentimiento", help="id del sentimiento o `todos`")
     p.add_argument("--modelo", help="ruta a un .onnx de Piper (con su .onnx.json al lado)")
     p.add_argument("--solo", nargs="*", help="ids de líneas a generar")
-    p.add_argument("--velocidad", type=float, default=1.0, help="<1 más rápido, >1 más lento")
+    p.add_argument("--velocidad", type=float, default=1.06, help="<1 más rápido, >1 más lento")
     a = p.parse_args()
 
-    from piper import PiperVoice, SynthesisConfig  # import tardío: solo si hay venv
+    modelo = Path(a.modelo) if a.modelo else MODELOS / "es_MX-claude-high.onnx"
+    if not modelo.exists():
+        sys.exit("No hay voz: ejecuta `npm run voz:descargar` (baja la voz de mujer a tools/voz/modelos/).")
 
-    modelo = Path(a.modelo) if a.modelo else next(iter(sorted(MODELOS.glob("*.onnx"))), None)
-    if not modelo or not modelo.exists():
-        sys.exit(f"No hay voz. Descarga un modelo .onnx (+ .onnx.json) de Piper en {MODELOS}")
+    ids = sorted(p.parent.name for p in (RAIZ / "src/feelings").glob("*/narracion.json") if not p.parent.name.startswith("_"))
+    for ident in ids if a.sentimiento == "todos" else [a.sentimiento]:
+        narrar(ident, modelo, a)
 
-    textos = json.loads((RAIZ / f"src/feelings/{a.sentimiento}/narracion.json").read_text("utf-8"))
-    salida = RAIZ / f"public/audio/{a.sentimiento}/voz"
+
+def narrar(ident: str, modelo: Path, a) -> None:
+    from piper import PiperVoice, SynthesisConfig
+
+    textos = json.loads((RAIZ / f"src/feelings/{ident}/narracion.json").read_text("utf-8"))
+    salida = RAIZ / f"public/audio/{ident}/voz"
     salida.mkdir(parents=True, exist_ok=True)
 
     voz = PiperVoice.load(str(modelo))
@@ -59,7 +66,7 @@ def main() -> None:
                 voz.synthesize_wav(texto, w, syn_config=cfg)
             destino = salida / f"{clave}.mp3"
             subprocess.run(
-                [ffmpeg(), "-y", "-loglevel", "error", "-i", tmp.name, "-af", "apad=pad_dur=0.25", "-ac", "1", "-b:a", "48k", str(destino)],
+                [ffmpeg(), "-y", "-loglevel", "error", "-i", tmp.name, "-af", "highpass=f=70,loudnorm=I=-17:TP=-1.5:LRA=7,apad=pad_dur=0.25", "-ac", "1", "-b:a", "48k", str(destino)],
                 check=True,
             )
         print("✔", destino.relative_to(RAIZ))
