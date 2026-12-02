@@ -4,6 +4,10 @@ export type LyricLine = {
   /** Segundo en el que empieza el verso */
   t: number
   texto: string
+  /** Segundo (desde `t`) en que empieza a sonar cada palabra; lo escribe `npm run cantar` */
+  p?: number[]
+  /** Segundo (desde `t`) en que termina de cantarse el verso */
+  f?: number
 }
 
 export type Song = {

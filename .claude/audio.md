@@ -9,9 +9,9 @@
 - React: `core/audio/hooks.ts` (`useMusic`, `useSfx`, `useAudioState`).
 
 ## Narrador (`narrator.ts`)
-- Por defecto usa la voz en español del dispositivo (Web Speech). `speak`, `speakAll`, `stopSpeaking`.
-- `lineas('<id>', textos, conAudio?)` crea las líneas desde `narracion.json`; con `true` usa `public/audio/<id>/voz/<id-línea>.mp3` y cae a la voz del dispositivo si falta.
-- Voz generada opcional: `npm run voz -- <id>` (Piper, entorno en `tools/voz/.venv`, ver `tools/voz/README.md`).
+- Voz de mujer en mp3 (`public/audio/<id>/voz/<línea>.mp3`); si falta, cae a la voz del dispositivo (prefiere una femenina). `speak`, `speakAll`, `stopSpeaking`.
+- `lineas('<id>', textos, conAudio = true)` crea las líneas desde `narracion.json`; usa `public/audio/<id>/voz/<id-línea>.mp3` y cae a la voz del dispositivo si falta.
+- Voz: `npm run voz:descargar`, `npm run voz -- todos` (narración) y `npm run cantar -- <id>` (canciones cantadas; después de `npm run audio`). Entorno en `tools/voz/.venv`, ver `tools/voz/README.md`. La letra y sus tiempos viven en `src/feelings/<id>/letra.json`.
 
 ## Generador de música
 - `tools/audio/generate.mjs` sintetiza la base y luego ejecuta cada `tools/audio/sentimientos/<id>.mjs`, que exporta `default async ({ S, renderPiece, encode, ROOT, join })`.
