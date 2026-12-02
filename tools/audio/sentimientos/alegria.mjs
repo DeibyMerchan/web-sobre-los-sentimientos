@@ -3,7 +3,7 @@
 // Salida: public/audio/alegria/cancion.mp3 y public/audio/alegria/musica.mp3
 
 /** @param {{ S: any, renderPiece: Function, encode: Function, ROOT: string, join: Function }} ctx */
-export default async function alegria({ S, renderPiece, encode, ROOT, join }) {
+export default async function alegria({ S, renderPiece, encode, ROOT, join, guardarMelodia }) {
   // ---------- Canción: "¡Brilla, alegría!" (120 bpm, 1 verso = 2 compases = 4 s) ----------
   const BPM = 120
   const verso = (c1, m1, c2, m2) => [
@@ -66,6 +66,7 @@ export default async function alegria({ S, renderPiece, encode, ROOT, join }) {
   for (const c of finCoro) {
     ;['C6', 'E6', 'G6'].forEach((n, i) => S.mixInto(cancion, S.marimba(S.noteFreq(n), 0.5, 0.5), c * bar - beat + i * 0.08, 0.35))
   }
+  guardarMelodia('alegria', BPM, bars)
   encode(S.master(cancion), join(ROOT, 'public/audio/alegria/cancion.mp3'), 80)
 
   const versos = (bars.length - intro.length - final.length) / 2

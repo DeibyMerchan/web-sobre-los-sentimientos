@@ -5,6 +5,7 @@ import { LoadingScreen } from '../components/loading/LoadingScreen'
 import { Escenario } from '../components/scenery/Escenario'
 import { CrayonButton } from '../components/ui/CrayonButton'
 import { TopBar } from '../components/ui/Piezas'
+import type { NarrationLine } from '../core/audio/narrator'
 import { MUSICA } from '../core/audio/engine'
 import { useMusic } from '../core/audio/hooks'
 import { preloadAssets } from '../core/preload'
@@ -22,6 +23,19 @@ const CLAVES = { cuento: 'cuento', cancion: 'cancion', actividad: 'actividad' } 
 type Clave = keyof typeof CLAVES
 
 type Cargado = { tipo: 'cuento'; dato: Story } | { tipo: 'cancion'; dato: Song } | { tipo: 'actividad'; dato: Activity }
+
+/** Audios de la voz de la narración principal (se bajan junto con la pantalla de carga). */
+function vocesDe(dato: object): string[] {
+  const d = dato as {
+    escenas?: Array<{ narracion: NarrationLine[] }>
+    final?: NarrationLine
+    instruccion?: NarrationLine
+    felicitacion?: NarrationLine
+  }
+  const lineas = [...(d.escenas?.flatMap((e) => e.narracion) ?? []), d.final, d.instruccion, d.felicitacion]
+  return lineas.flatMap((l) => (l?.audio ? [l.audio] : []))
+}
+
 
 /**
  * Carga bajo demanda el cuento, la canción o la actividad de un sentimiento,
@@ -49,6 +63,7 @@ export default function Parte() {
       const urls = [...(dato.precargar ?? [])]
       if ('audio' in dato && typeof dato.audio === 'string') urls.push(dato.audio)
       if ('musica' in dato && dato.musica) urls.push(dato.musica)
+      urls.push(...vocesDe(dato))
       await preloadAssets(urls, (p) => !cancel && setProgreso(p))
       // que la pantalla de carga no parpadee
       const espera = Math.max(0, 600 - (performance.now() - inicio))

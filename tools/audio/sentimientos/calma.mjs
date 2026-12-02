@@ -18,7 +18,7 @@ const ruido = (semilla = 11) => {
   return () => ((s = (s * 16807) % 2147483647) / 2147483647) * 2 - 1
 }
 
-export default async function ({ S, encode, ROOT, join }) {
+export default async function ({ S, encode, ROOT, join, guardarMelodia }) {
   const n = S.noteFreq
   const out = (f) => join(ROOT, 'public/audio/calma', f)
 
@@ -124,6 +124,7 @@ export default async function ({ S, encode, ROOT, join }) {
   const bpm = 88
   const partes = [intro, estrofa, coro, respiro, estrofa, coro, final]
   const compases = partes.flat()
+  guardarMelodia('calma', bpm, compases)
   encode(arreglo({ bpm, compases, percusion: true, melodia: 1 }), out('cancion.mp3'), 96)
 
   // tiempos de cada verso (cada verso dura 2 compases) para la letra karaoke

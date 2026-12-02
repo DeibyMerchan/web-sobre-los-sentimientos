@@ -3,7 +3,7 @@
 // Salida: public/audio/musica/*.mp3, public/audio/efectos/efectos.mp3
 //         src/core/audio/sfx-sprite.json (mapa del sprite para Howler)
 import { execFileSync } from 'node:child_process'
-import { mkdirSync, writeFileSync, rmSync, readdirSync } from 'node:fs'
+import { mkdirSync, writeFileSync, rmSync, readdirSync, copyFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import ffmpegPath from 'ffmpeg-static'
@@ -11,13 +11,38 @@ import * as S from './synth.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 const TMP = join(ROOT, 'node_modules/.tmp/audio')
+const CANCIONES = join(ROOT, 'tools/voz/canciones')
 mkdirSync(TMP, { recursive: true })
+
+/**
+ * Guarda la melodía de una canción (para que la voz la cante): tools/voz/canciones/<id>.json.
+ * `bars`: compases con `melody` o `melodia` = [[nota|null, pulsos]].
+ */
+function guardarMelodia(id, bpm, bars) {
+  const beat = 60 / bpm
+  const notas = []
+  bars.forEach((b, i) => {
+    let pos = 0
+    for (const [nota, pulsos] of b.melody ?? b.melodia ?? []) {
+      if (nota) notas.push([nota, +((i * 4 + pos) * beat).toFixed(3), +((i * 4 + pos + pulsos) * beat).toFixed(3)])
+      pos += pulsos
+    }
+  })
+  mkdirSync(CANCIONES, { recursive: true })
+  writeFileSync(join(CANCIONES, `${id}.json`), JSON.stringify({ bpm, notas }))
+}
 
 function encode(buf, outPath, kbps = 96) {
   mkdirSync(dirname(outPath), { recursive: true })
   const wav = join(TMP, 'tmp.wav')
   writeFileSync(wav, S.toWav(buf))
   execFileSync(ffmpegPath, ['-y', '-loglevel', 'error', '-i', wav, '-ac', '1', '-b:a', `${kbps}k`, outPath])
+  // Las canciones guardan además su pista instrumental: `npm run cantar` la mezcla con la voz.
+  if (/\/([a-z]+)\/cancion\.mp3$/.test(outPath)) {
+    const id = outPath.match(/\/([a-z]+)\/cancion\.mp3$/)[1]
+    mkdirSync(CANCIONES, { recursive: true })
+    copyFileSync(wav, join(CANCIONES, `${id}.wav`))
+  }
   rmSync(wav)
   console.log('✔', outPath.replace(ROOT + '/', ''))
 }
@@ -222,5 +247,5 @@ const dirSent = join(ROOT, 'tools/audio/sentimientos')
 for (const f of readdirSync(dirSent).filter((x) => x.endsWith('.mjs')).sort()) {
   const mod = await import(pathToFileURL(join(dirSent, f)).href)
   console.log(`— ${f}`)
-  await mod.default({ S, renderPiece, encode, ROOT, join, CHORDS, ROOTS })
+  await mod.default({ S, renderPiece, encode, ROOT, join, CHORDS, ROOTS, guardarMelodia })
 }
